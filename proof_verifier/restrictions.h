@@ -27,8 +27,10 @@ RestrictionsFromCompactString(const std::string &compact_string) {
   CHECK_EQ(compact_string.size() % sizeof(StaticMatrixData<n0, n1>), 0);
   Restrictions<n0, n1> restrictions(compact_string.size() /
                                     sizeof(StaticMatrixData<n0, n1>));
-  std::memcpy(restrictions.data(), compact_string.data(),
-              compact_string.size());
+  if (!compact_string.empty()) {
+    std::memcpy(restrictions.data(), compact_string.data(),
+                compact_string.size());
+  }
   return restrictions;
 }
 
@@ -41,13 +43,10 @@ RestrictionsToCompactString(const Restrictions<n0, n1> &restrictions) {
                      restrictions.size() * sizeof(StaticMatrixData<n0, n1>));
 }
 
-template <int n0, int n1>
-int NumRestrictions(const pb::RestrictedMM &rmm) {
-  CHECK_EQ(rmm.compact_restrictions().size() %
-               sizeof(StaticMatrixData<n0, n1>),
+template <int n0, int n1> int NumRestrictions(const pb::RestrictedMM &rmm) {
+  CHECK_EQ(rmm.compact_restrictions().size() % sizeof(StaticMatrixData<n0, n1>),
            0);
-  return rmm.compact_restrictions().size() /
-         sizeof(StaticMatrixData<n0, n1>);
+  return rmm.compact_restrictions().size() / sizeof(StaticMatrixData<n0, n1>);
 }
 
 template <int n0, int n1>
