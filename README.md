@@ -1,3 +1,7 @@
+
+> [!IMPORTANT]
+> **This repository is deprecated** in favor of [wcgbg/tensor-rank-lower-bound](https://github.com/wcgbg/tensor-rank-lower-bound).
+
 # Automated Lower Bounds for Small Matrix Multiplication Complexity over Finite Fields
 
 We develop an automated framework for proving lower bounds on the bilinear complexity of matrix multiplication over finite fields. Our approach systematically combines orbit classification of the restricted first matrix and dynamic programming over these orbits with recursive substitution strategies, culminating in efficiently verifiable proof certificates.
